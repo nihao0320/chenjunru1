@@ -1197,6 +1197,7 @@ textarea.cinput::-webkit-scrollbar{display:none}
 </div>
 
 <script type="text/plain" id="c-source">
+#include <stdio.h>
 #include <stdlib.h>
 #include <windows.h>
 #include <conio.h>
@@ -1386,9 +1387,9 @@ int find_disk(int disk) {
  */
 int calc_next_move(int k, int src, int aux, int dst, int *from, int *to) {
     if (k <= 0) return -1;
-
+    
     int pos = find_disk(k);
-
+    
     /* 第k大的圆盘已到达目标，处理剩下k-1个从aux到dst */
     if (pos == dst) {
         return calc_next_move(k - 1, aux, src, dst, from, to);
@@ -1405,7 +1406,7 @@ int calc_next_move(int k, int src, int aux, int dst, int *from, int *to) {
             return 0;
         }
     }
-
+    
     return -1;
 }
 
@@ -1416,9 +1417,9 @@ int calc_next_move(int k, int src, int aux, int dst, int *from, int *to) {
 void get_hint(int *hfrom, int *hto) {
     *hfrom = -1;
     *hto = -1;
-
+    
     if (check_win()) return;
-
+    
     /* 推导全部圆盘从A塔移到C塔的下一步 */
     calc_next_move(disk_total, 0, 1, 2, hfrom, hto);
 }
@@ -1467,16 +1468,16 @@ void manual_game() {
 
         goto_xy(10, disk_total + 12);
         printf("请操作: ");
-
+        
         char input_line[128];
         /* 逐行读取输入，彻底避免缓冲区残留问题 */
         if (fgets(input_line, sizeof(input_line), stdin) == NULL) {
             continue;
         }
-
+        
         int idx = 0;
         char c1 = 0, c2 = 0;
-
+        
         /* 跳过空白，提取第一个有效字符 */
         while (input_line[idx] && isspace((unsigned char)input_line[idx])) {
             idx++;
@@ -1484,7 +1485,7 @@ void manual_game() {
         if (input_line[idx]) {
             c1 = input_line[idx];
             idx++;
-
+            
             /* 跳过空白，提取第二个有效字符 */
             while (input_line[idx] && isspace((unsigned char)input_line[idx])) {
                 idx++;
@@ -1493,7 +1494,7 @@ void manual_game() {
                 c2 = input_line[idx];
             }
         }
-
+        
         /* 处理单字符指令 */
         if (toupper((unsigned char)c1) == 'Q') {
             return;
@@ -1508,26 +1509,26 @@ void manual_game() {
             }
             continue;
         }
-
+        
         /* 处理双字符移动指令 */
         if (c1 == 0 || c2 == 0) {
             strcpy(tip, "格式错误！移动请输入 源塔 目标塔(如 A C)；H 查看提示，Q 返回");
             continue;
         }
-
+        
         from = char_to_tower(c1);
         to = char_to_tower(c2);
-
+        
         if (from == -1 || to == -1) {
             strcpy(tip, "输入无效，请输入 A/B/C 中的字母；H 查看提示，Q 返回");
             continue;
         }
-
+        
         if (!is_move_valid(from, to)) {
             strcpy(tip, "非法移动！不能将大盘压在小盘上，或源塔为空");
             continue;
         }
-
+        
         do_move(from, to);
         strcpy(tip, "移动成功，继续操作；输入 H 查看提示，Q 返回菜单");
     }
@@ -1552,7 +1553,7 @@ void set_speed_menu() {
 
     int ret = scanf("%d", &choice);
     clear_input_buffer();
-
+    
     if (ret != 1) {
         printf("\n\t\t无效输入，保持当前速度。\n");
         system("pause");
@@ -1774,7 +1775,7 @@ void set_font_color_menu() {
 
     int ret = scanf("%d", &choice);
     clear_input_buffer();
-
+    
     if (ret != 1) {
         printf("\n\t\t无效输入，保持白色。\n");
         system("pause");
